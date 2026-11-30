@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Валерия и Егор — 20.03.2027</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#4a1220; --wine-d:#350c17; --wine-l:#6b1a2c;
+  --blue:#b3c6da; --blue-d:#8ea8c4;
+  --cream:#f7f0e0; --white:#fffdf8;
+  --cherry:#9b1128; --gold:#c0974a; --gold-l:#e3c47e;
+  --script:'Great Vibes','Segoe Script','Brush Script MT',cursive;
+  --serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--serif);font-size:clamp(1.1rem,1rem + .5vw,1.4rem);color:var(--wine);background:var(--wine);overflow-x:hidden;line-height:1.5}
+section{position:relative;width:100%;padding:clamp(3rem,7vw,6rem) clamp(1.2rem,4vw,3rem);overflow:hidden}
+.wrap{max-width:900px;margin:0 auto;position:relative;z-index:2}
+h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,2rem + 6vw,6rem);line-height:1.1;margin:0 0 1.5rem;text-align:center}
+
+.burgundy{background:radial-gradient(ellipse at 50% 30%,var(--wine-l) 0%,var(--wine) 55%,var(--wine-d) 100%);color:var(--cream)}
+.burgundy h2{color:var(--cream)}
+.blue{background:var(--blue);color:var(--wine)}
+.striped{background:repeating-linear-gradient(90deg,var(--blue) 0,var(--blue) 28px,var(--cream) 28px,var(--cream) 56px)}
+
+/* ВИНТАЖНАЯ РАМКА ВСЕГО САЙТА */
+.site-frame{position:fixed;inset:clamp(6px,1.2vw,14px);border:1px solid var(--gold);pointer-events:none;z-index:50;box-shadow:0 0 0 1px rgba(255,253,248,.18)}
+.site-frame::before{content:"";position:absolute;inset:4px;border:1px dotted var(--gold-l);opacity:.9}
+.site-frame svg{position:absolute;width:clamp(44px,8vw,84px);height:auto;display:block}
+.site-frame .c1{top:-2px;left:-2px}
+.site-frame .c2{top:-2px;right:-2px;transform:scaleX(-1)}
+.site-frame .c3{bottom:-2px;left:-2px;transform:scaleY(-1)}
+.site-frame .c4{bottom:-2px;right:-2px;transform:scale(-1,-1)}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding-top:clamp(3rem,6vw,5rem);padding-bottom:clamp(3rem,6vw,5rem)}
+.hero .wrap{display:flex;flex-direction:column;align-items:center;gap:clamp(.8rem,2.5vw,1.6rem);width:100%}
+.hero h1{font-family:var(--serif);font-style:italic !important;font-weight:500;font-size:clamp(2.4rem,1.4rem + 4.5vw,4.8rem);margin:0;letter-spacing:.03em;color:var(--cream);line-height:1.1}
+.heart{width:min(90%,540px,58vh);height:auto;display:block}
+.date{font-family:var(--serif);font-weight:600;font-size:clamp(2rem,1.2rem + 4vw,4rem);letter-spacing:.14em;color:var(--gold-l);line-height:1;white-space:nowrap;font-variant-numeric:lining-nums}
+.date i{font-style:normal;font-weight:400;color:var(--gold);margin:0 .15em}
+
+/* INVITE */
+.invite{background:repeating-linear-gradient(90deg,var(--blue) 0,var(--blue) 26px,var(--wine) 26px,var(--wine) 52px)}
+.frame{max-width:640px;margin:0 auto;background:var(--cream);padding:clamp(1.2rem,4vw,2.6rem);text-align:center;border:10px double #d9d2c4;outline:2px solid var(--white);outline-offset:-4px;box-shadow:0 0 0 6px var(--white),0 0 0 8px #cfc6b4,0 18px 40px rgba(53,12,23,.4);border-radius:6px;position:relative}
+.frame::before{content:"";position:absolute;inset:6px;border:1px dashed #b8ab94;pointer-events:none;border-radius:3px}
+.frame h2{font-size:clamp(2.6rem,1.6rem + 5vw,4.4rem);margin-bottom:1rem}
+.frame p.lead{margin:0 auto 1.6rem;max-width:34ch;font-size:clamp(1.1rem,1rem + .6vw,1.4rem);font-weight:500}
+.cal{max-width:420px;margin:0 auto}
+.cal .month{font-size:clamp(1.4rem,1.2rem + 1vw,1.9rem);letter-spacing:.3em;text-transform:uppercase;border-bottom:1px solid var(--wine);padding-bottom:.3rem;margin-bottom:.5rem}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center}
+.grid .dow{font-size:clamp(.8rem,.7rem + .4vw,1rem);color:#8a7b72;letter-spacing:.05em;padding-bottom:.2rem}
+.grid .d{aspect-ratio:1;display:flex;align-items:center;justify-content:center;font-size:clamp(1rem,.9rem + .6vw,1.35rem);font-weight:600;position:relative}
+.grid .d.empty{visibility:hidden}
+.grid .d.mark{color:#fff}
+.grid .d.mark svg{position:absolute;width:128%;height:128%;left:-14%;top:-12%;z-index:0;filter:drop-shadow(0 2px 3px rgba(74,18,32,.4))}
+.grid .d.mark span{position:relative;z-index:1;margin-top:-2px}
+.save{font-family:var(--script);font-size:clamp(2rem,1.4rem + 3vw,3rem);margin-top:1.2rem;color:var(--wine)}
+
+/* TIMELINE */
+.timeline{list-style:none;margin:0 auto;padding:0;max-width:560px;position:relative}
+.timeline::before{content:"";position:absolute;left:calc(clamp(5.4rem,22vw,8rem) + 12px + 1.4rem);top:8px;bottom:8px;width:1px;background:linear-gradient(var(--gold),var(--gold-l),var(--gold))}
+.timeline li{display:flex;align-items:center;gap:1.4rem;padding:1.1rem 0;position:relative}
+.timeline .t{flex:0 0 clamp(5.4rem,22vw,8rem);text-align:right;font-size:clamp(2rem,1.4rem + 3vw,3.2rem);font-weight:500;line-height:1;color:var(--cream);font-variant-numeric:lining-nums}
+.timeline .dot{flex:0 0 24px;height:24px;display:flex;align-items:center;justify-content:center;z-index:1}
+.timeline .dot i{width:14px;height:14px;border-radius:50%;background:var(--cherry);border:2px solid var(--gold);box-shadow:0 0 0 4px var(--wine)}
+.timeline .e{font-size:clamp(1.15rem,1rem + .8vw,1.6rem);font-style:italic;color:var(--blue);flex:1;min-width:0}
+
+/* PLACE */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(1.2rem,3vw,2rem);max-width:900px;margin:0 auto}
+.card{background:linear-gradient(160deg,#e4dccb,#cdbfa6);border:8px double #9d8a63;border-radius:60px / 40px;padding:clamp(1.6rem,4vw,2.4rem) 1.4rem;text-align:center;display:flex;flex-direction:column;align-items:center;gap:.6rem;box-shadow:0 0 0 3px #efe6d0,0 14px 30px rgba(53,12,23,.35);color:var(--wine-d)}
+.card .kind{font-style:italic;font-size:clamp(1.15rem,1rem + .6vw,1.4rem)}
+.card h3{font-family:var(--script);font-weight:400;font-size:clamp(2rem,1.5rem + 2vw,2.8rem);margin:0;line-height:1.15}
+.card .addr{margin:0 0 .8rem;max-width:26ch;font-weight:500}
+.btn{display:inline-block;margin-top:auto;padding:.75rem 1.8rem;border:1.5px solid var(--wine-d);color:var(--wine-d);text-decoration:none;font-family:var(--serif);font-weight:600;font-size:1.1rem;letter-spacing:.05em;border-radius:8px;background:transparent;transition:background .25s,color .25s,transform .25s,box-shadow .25s}
+.btn:hover,.btn:focus-visible{background:var(--wine);color:var(--cream);transform:translateY(-2px);box-shadow:0 6px 14px rgba(53,12,23,.35);outline:none}
+
+/* DRESS */
+.dress p{text-align:center;max-width:620px;margin:0 auto 2.5rem;font-size:clamp(1.15rem,1rem + .7vw,1.5rem);font-weight:500}
+.mono-wrap{display:flex;justify-content:center;position:relative;padding-top:60px}
+.mono-wrap .ribbon{position:absolute;top:0;left:50%;transform:translateX(-50%);width:110px;height:80px}
+.mono{width:min(78vw,340px);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,var(--cream) 0 62%,#eadfc8 100%);border:14px solid var(--wine);outline:3px solid var(--gold);outline-offset:-8px;box-shadow:0 0 0 4px var(--cherry),0 0 0 7px var(--gold),0 16px 30px rgba(53,12,23,.4),inset 0 0 0 6px var(--cream),inset 0 0 0 7px var(--gold);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.mono span{font-family:var(--script);font-size:clamp(2.6rem,10vw,4.2rem);line-height:1;color:var(--wine);white-space:nowrap;max-width:80%;padding-bottom:.1em}
+
+/* TICKER */
+.ticker{background:var(--blue);color:var(--wine);overflow:hidden;white-space:nowrap;padding:.8rem 0;border-top:1px solid var(--wine);border-bottom:1px solid var(--wine);font-size:clamp(1rem,.9rem + .5vw,1.3rem);letter-spacing:.08em}
+.ticker div{display:inline-block;animation:tick 30s linear infinite}
+@keyframes tick{to{transform:translateX(-50%)}}
+
+/* DETAILS */
+.details .wrap{max-width:720px;background:rgba(247,240,224,.88);padding:clamp(1.5rem,5vw,3rem);border-radius:6px;box-shadow:0 10px 30px rgba(53,12,23,.2)}
+.details h3{font-family:var(--script);font-weight:400;font-size:clamp(2.4rem,1.8rem + 3vw,3.4rem);margin:1rem 0 .2rem;line-height:1.1}
+.details p{margin:0 0 1rem;font-weight:500}
+.foot{background:var(--wine-d);color:var(--cream);text-align:center;padding:2.2rem 1rem}
+.foot .s{font-family:var(--script);font-size:clamp(2rem,1.5rem + 2.5vw,3rem);color:var(--gold-l)}
+.foot small{font-size:1.05rem;letter-spacing:.2em}
+
+@media (prefers-reduced-motion:reduce){.ticker div{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<!-- Ажурная винтажная рамка по краям сайта -->
+<div class="site-frame" aria-hidden="true">
+  <svg class="c1" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="c2" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="c3" viewBox="0 0 80 80"><use href="#corner"/></svg>
+  <svg class="c4" viewBox="0 0 80 80"><use href="#corner"/></svg>
+</div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="corner" fill="none" stroke="#e3c47e" stroke-width="1.6" stroke-linecap="round">
+      <path d="M3 3 H60 M3 3 V60"/>
+      <path d="M10 10 H40 C52 10 54 22 46 24 C40 25 38 18 43 17"/>
+      <path d="M10 10 V40 C10 52 22 54 24 46 C25 40 18 38 17 43"/>
+      <path d="M16 16 C28 20 34 28 34 40 M16 16 C20 28 28 34 40 34"/>
+      <circle cx="16" cy="16" r="3" fill="#e3c47e"/>
+      <circle cx="66" cy="3" r="2" fill="#e3c47e"/>
+      <circle cx="3" cy="66" r="2" fill="#e3c47e"/>
+    </g>
+  </defs>
+</svg>
+
+<!-- 1. HERO -->
+<section class="burgundy hero">
+  <div class="wrap">
+    <h1>Мы женимся!</h1>
+    <svg class="heart" viewBox="0 0 400 360" role="img" aria-label="Валерия и Егор">
+      <defs>
+        <path id="hp" d="M200 320 C80 230 30 160 30 110 C30 60 70 35 110 35 C150 35 185 60 200 90 C215 60 250 35 290 35 C330 35 370 60 370 110 C370 160 320 230 200 320 Z"/>
+      </defs>
+      <!-- кружевной край -->
+      <use href="#hp" fill="none" stroke="#f7f0e0" stroke-width="40" stroke-linecap="round" stroke-dasharray="0 17"/>
+      <use href="#hp" fill="#f7f0e0" stroke="#f7f0e0" stroke-width="30" stroke-linejoin="round"/>
+      <!-- ажурные отверстия -->
+      <use href="#hp" fill="none" stroke="#4a1220" stroke-opacity=".75" stroke-width="7" stroke-linecap="round" stroke-dasharray="0 17"/>
+      <g transform="translate(200 178) scale(.9) translate(-200 -178)">
+        <use href="#hp" fill="none" stroke="#4a1220" stroke-opacity=".6" stroke-width="5" stroke-linecap="round" stroke-dasharray="0 12"/>
+      </g>
+      <g transform="translate(200 178) scale(.8) translate(-200 -178)">
+        <use href="#hp" fill="none" stroke="#c0974a" stroke-width="1.5"/>
+      </g>
+      <!-- внутреннее поле -->
+      <g transform="translate(200 178) scale(.72) translate(-200 -178)">
+        <use href="#hp" fill="#fffdf8" stroke="#d6c9ae" stroke-width="2"/>
+      </g>
+      <!-- имена: один шрифт, один цвет -->
+      <g text-anchor="middle" fill="#4a1220" font-family="'Great Vibes','Segoe Script',cursive" font-size="44">
+        <text x="200" y="136">Валерия</text>
+        <text x="200" y="174">и</text>
+        <text x="200" y="214">Егор</text>
+      </g>
+    </svg>
+    <div class="date">20<i>|</i>03<i>|</i>2027</div>
+  </div>
+</section>
+
+<!-- 2. INVITE -->
+<section class="invite">
+  <div class="wrap">
+    <div class="frame">
+      <h2 id="greeting">Дорогие гости!</h2>
+      <p class="lead">С огромной радостью и трепетом в сердце мы приглашаем вас присоединиться к значимому для нас событию — дню нашей свадьбы</p>
+      <div class="cal" aria-label="Календарь на март 2027">
+        <div class="month">Март 2027</div>
+        <div class="grid" id="cal"></div>
+      </div>
+      <div class="save">save the date</div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. PLAN -->
+<section class="burgundy">
+  <div class="wrap">
+    <h2>План дня</h2>
+    <ul class="timeline">
+      <li><span class="t">16:20</span><span class="dot"><i></i></span><span class="e">Сбор гостей</span></li>
+      <li><span class="t">16:30</span><span class="dot"><i></i></span><span class="e">Торжественная церемония</span></li>
+      <li><span class="t">17:30</span><span class="dot"><i></i></span><span class="e">Праздничный ужин</span></li>
+      <li><span class="t">22:30</span><span class="dot"><i></i></span><span class="e">Завершение вечера</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 4. PLACE -->
+<section class="blue">
+  <div class="wrap">
+    <h2>Место</h2>
+    <div class="cards">
+      <article class="card">
+        <div class="kind">Сбор гостей и церемония</div>
+        <h3>Особняк Спиридонова</h3>
+        <p class="addr">Москва, Малый Гнездниковский переулок, 9, строение 1</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва,%20Малый%20Гнездниковский%20переулок,%209с1" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
+      <article class="card">
+        <div class="kind">Праздничный ужин</div>
+        <h3>Гранд-кафе «Шануар»</h3>
+        <p class="addr">Москва, Тверской бульвар, 26</p>
+        <a class="btn" href="https://yandex.ru/maps/?text=Москва,%20Тверской%20бульвар,%2026" target="_blank" rel="noopener">Открыть карту</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5. DRESS CODE -->
+<section class="blue dress">
+  <div class="wrap">
+    <h2>Дресс-код</h2>
+    <p>Для нас главное — Ваше присутствие! Строгого дресс-кода нет. Мы будем очень рады, если вы поддержите атмосферу нашего праздника и выберете для себя элегантный вечерний деловой стиль</p>
+    <div class="mono-wrap">
+      <svg class="ribbon" viewBox="0 0 110 80" aria-hidden="true">
+        <path d="M55 70 C40 40 10 20 8 8 C25 2 48 30 55 60 C62 30 85 2 102 8 C100 20 70 40 55 70Z" fill="#9b1128"/>
+        <circle cx="55" cy="62" r="8" fill="#6e0c1e"/>
+        <path d="M55 70 L40 80 M55 70 L70 80" stroke="#9b1128" stroke-width="5" stroke-linecap="round"/>
+      </svg>
+      <div class="mono"><span>В &amp; Е</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ticker" aria-hidden="true">
+  <div>&nbsp;• SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE • SAVE THE DATE</div>
+</div>
+
+<!-- 6. DETAILS -->
+<section class="striped details">
+  <div class="wrap">
+    <h2>Детали</h2>
+    <h3>Цветы</h3>
+    <p>Мы очень любим живые растения в горшках и будем счастливы, если вы подарите нам именно их</p>
+    <h3>Подарки</h3>
+    <p>Мы не будем оригинальными, но будем практичными. Лучший подарок для нас — это ваша денежная инвестиция в нашу молодую семью</p>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="s">Валерия и Егор</div>
+  <small>20 | 03 | 2027</small>
+</footer>
+
+<script>
+(function () {
+  // ---------- Календарь: март 2027 (1 марта — понедельник) ----------
+  var cal = document.getElementById('cal');
+  var year = 2027, month = 2, marked = 20;
+  var dows = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
+  var html = dows.map(function (d) { return '<div class="dow">' + d + '</div>'; }).join('');
+  var offset = (new Date(year, month, 1).getDay() + 6) % 7;
+  var days = new Date(year, month + 1, 0).getDate();
+  for (var i = 0; i < offset; i++) html += '<div class="d empty"></div>';
+  var heart = '<svg viewBox="0 0 100 92" aria-hidden="true"><path d="M50 88 C20 66 4 46 4 28 C4 14 15 4 28 4 C38 4 46 10 50 18 C54 10 62 4 72 4 C85 4 96 14 96 28 C96 46 80 66 50 88Z" fill="#9b1128" stroke="#6e0c1e" stroke-width="3"/></svg>';
+  for (var d = 1; d <= days; d++) {
+    if (d === marked) html += '<div class="d mark">' + heart + '<span>' + d + '</span></div>';
+    else html += '<div class="d">' + d + '</div>';
+  }
+  cal.innerHTML = html;
+
+  // ---------- Персонализация приветствия ----------
+  var el = document.getElementById('greeting');
+  var raw = '';
+  try { raw = (new URLSearchParams(window.location.search).get('name') || ''); } catch (e) {}
+  var name = raw.replace(/\s+/g, ' ').trim();
+
+  if (!name) { el.textContent = 'Дорогие гости!'; return; }
+
+  var plural = /(^|\s)(и|&)(\s|$)|,|\+/i.test(name);
+  var prefix;
+  if (plural) {
+    prefix = 'Дорогие';
+  } else {
+    var fn = name.split(' ')[0].toLowerCase().replace(/ё/g, 'е');
+    var maleA = ['никита','илья','данила','фома','лука','кузьма','савва','гаврила','миша','влас','ерема'];
+    var femaleSpecial = ['любовь','нинель','рахиль','юдифь'];
+    var unisexMale = ['саша','женя','слава'];
+    var last = fn.slice(-1);
+    if (femaleSpecial.indexOf(fn) > -1) prefix = 'Дорогая';
+    else if (maleA.indexOf(fn) > -1 || unisexMale.indexOf(fn) > -1) prefix = 'Дорогой';
+    else if (fn === 'валя' || fn === 'шура') prefix = 'Дорогая';
+    else if (last === 'а' || last === 'я') prefix = 'Дорогая';
+    else prefix = 'Дорогой';
+  }
+  el.textContent = prefix + ' ' + name + '!';
+})();
+</script>
+</body>
+</html>
