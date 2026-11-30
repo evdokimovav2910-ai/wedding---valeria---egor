@@ -266,7 +266,8 @@ h2{font-family:var(--script);font-weight:400;font-size:clamp(3rem,2rem + 6vw,6re
   var el = document.getElementById('greeting');
   var raw = '';
   try { raw = (new URLSearchParams(window.location.search).get('name') || ''); } catch (e) {}
-  var name = raw.replace(/\s+/g, ' ').trim();
+  try { raw = decodeURIComponent(raw); } catch (e) {}
+  var name = raw.trim();
 
   if (!name) { el.textContent = 'Дорогие гости!'; return; }
 
